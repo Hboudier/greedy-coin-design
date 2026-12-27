@@ -4,8 +4,6 @@
 
 **[English paper](paper/english/main.pdf)** · **[Article en français](paper/french/main.pdf)** · [Results and proofs](docs/mathematical-results.md) · [Lean coverage](docs/proof-status.md) · [Reproduce the checks](docs/reproducibility.md)
 
-Which three coin values make greedy change cheapest on average for amounts below 1,000? With coins 1, 10 and 100 the mean is 13.5. Increasing the last value to **105** lowers it to **13.275**. The [finite search](computation/examples.csv) finds this is the unique optimum.
-
 ## The problem
 
 Choose exactly $k$ distinct integers $1=c_1<\cdots<c_k\le N$. For amount $n$, repeatedly take the largest coin that fits and count the coins used, $g_C(n)$. We minimize
@@ -16,11 +14,11 @@ The choice of coins changes the cost. Greedy play itself is fixed, even when a s
 
 ## Main results
 
-Write $t=N^{1/k}$ and append $c_{k+1}=N$ as an endpoint.
+Write $t=N^{1/k}$, let $d(x)$ be the distance from $x$ to the nearest integer, and append $c_{k+1}=N$ as an endpoint.
 
 - For fixed $k\ge3$, every optimal system has $c_{i+1}/c_i=t+O_k(1)$. Theorem 1 gives the oscillating correction to the leading cost.
 
-$$F^*_{N,k}=\frac{kt}{2}-\frac{5k-1}{8}+\frac{\operatorname{dist}(kt-(k-1)/2,\mathbb Z)^2}{2(k-1)}+O_k(t^{-1}).$$
+$$F^*_{N,k}=\frac{kt}{2}-\frac{5k-1}{8}+\frac{d(kt-(k-1)/2)^2}{2(k-1)}+O_k(t^{-1}).$$
 
 - For two coins, testing at most five integers finds all optimizers for every $N\ge2$ (Theorem 4).
 - Even when $k$ varies, the optimum is asymptotic to $kt/2$ if $t\to\infty$ (Theorem 5).
